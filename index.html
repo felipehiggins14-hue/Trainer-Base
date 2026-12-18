@@ -523,6 +523,24 @@ function saveStrategy(){
  renderStrategies();toast("Estrategia guardada.");
 }
 function renderStrategies(){
+ 
+function renderStrategies(){
  document.getElementById("strategyList").innerHTML=strategies.map((s,i)=>`
- <div class="card"><h3>${s.name}</h3><p>${s.desc}</p>
- <button class="danger" onclick="strategies.splice(${i},1);sav
+ <div class="card">
+ <h3>${s.name}</h3>
+ <p>${s.desc}</p>
+ <button class="danger" onclick="strategies.splice(${i},1);save('strategies',strategies);renderStrategies()">Eliminar</button>
+ </div>`).join("");
+}
+
+initTypes();
+updateMoney();
+renderBox();
+renderTeams();
+renderShiny();
+renderStrategies();
+renderInventory();
+renderProfile();
+</script>
+</body>
+</html>
