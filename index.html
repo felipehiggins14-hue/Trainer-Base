@@ -1,0 +1,528 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainer Base</title>
+<style>
+:root{
+ --bg:#071b14;--panel:#102b20;--panel2:#193b2b;
+ --green:#45df83;--light:#c3ffda;--text:#f3fff5;
+ --muted:#a8c7b1;--red:#e65d5d;--gold:#ffd45c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Trebuchet MS,Arial,sans-serif;font-size:17px;
+ overflow-x:hidden;
+}
+header{
+ text-align:center;padding:25px 12px;
+ background:linear-gradient(135deg,#175537,#071b14);
+ border-bottom:3px solid var(--green);
+}
+header h1{font-size:38px;color:var(--green);margin:0}
+header p{color:var(--light);margin:8px}
+nav{
+ display:flex;gap:8px;padding:12px;overflow-x:auto;
+ background:#0b251a;position:sticky;top:0;z-index:20;
+}
+button{
+ border:0;border-radius:9px;padding:11px 15px;
+ background:var(--green);color:#062015;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+button.secondary{background:#315d45;color:white}
+button.danger{background:#a83e3e;color:white}
+button.gold{background:var(--gold)}
+button:hover{filter:brightness(1.12)}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0 12px;
+ border-radius:8px;border:1px solid #426b55;
+ background:#071b14;color:white;font-size:16px;
+}
+textarea{min-height:100px}
+label{color:var(--light)}
+main{max-width:1150px;margin:auto;padding:16px}
+section{display:none}
+section.active{display:block}
+.panel{
+ background:var(--panel);padding:18px;border-radius:14px;
+ margin:14px 0;border:1px solid #28533d;
+}
+h2{color:var(--green);margin-top:5px}
+h3{color:var(--light)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;
+}
+.card{
+ background:var(--panel2);padding:14px;border-radius:14px;
+ text-align:center;border:1px solid #315b48;
+ overflow:hidden;
+}
+.card img{
+ width:180px;height:180px;object-fit:contain;
+ max-width:100%;
+}
+.card .big-art{
+ width:260px;height:260px;
+}
+.card .box-art{width:155px;height:155px}
+.pokemon-card{animation:float 3s ease-in-out infinite}
+.stat{
+ background:#244936;border-radius:7px;margin:6px 0;padding:7px;
+ text-align:left;
+}
+.pill{
+ display:inline-block;background:#28553d;padding:5px 9px;
+ border-radius:20px;margin:3px;font-size:13px;
+}
+.small{font-size:13px;color:var(--muted)}
+hr{border:0;border-top:1px solid #315b48;margin:18px 0}
+footer{text-align:center;padding:30px;color:var(--muted)}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#d4ffe0;color:#092015;padding:12px 18px;
+ border-radius:10px;display:none;z-index:100;font-weight:bold;
+}
+.walker{
+ position:fixed;bottom:8px;width:90px;height:90px;
+ object-fit:contain;z-index:15;pointer-events:none;
+ animation:walk 24s linear infinite;
+ filter:drop-shadow(0 4px 5px #0008);
+}
+.walker.two{width:105px;height:105px;bottom:12px;animation:walk2 30s linear infinite}
+.walker.three{width:85px;height:85px;bottom:5px;animation:walk3 27s linear infinite}
+@keyframes walk{
+ 0%{left:-110px;transform:scaleX(1)}
+ 48%{transform:scaleX(1)}
+ 50%{left:100%;transform:scaleX(-1)}
+ 98%{transform:scaleX(-1)}
+ 100%{left:-110px;transform:scaleX(1)}
+}
+@keyframes walk2{
+ 0%{right:-120px;transform:scaleX(-1)}
+ 48%{transform:scaleX(-1)}
+ 50%{right:100%;transform:scaleX(1)}
+ 98%{transform:scaleX(1)}
+ 100%{right:-120px;transform:scaleX(-1)}
+}
+@keyframes walk3{
+ 0%{left:-100px;transform:scaleX(1)}
+ 50%{left:100%;transform:scaleX(1)}
+ 51%{transform:scaleX(-1)}
+ 100%{left:-100px;transform:scaleX(-1)}
+}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media(max-width:600px){
+ header h1{font-size:30px}
+ .card .big-art{width:220px;height:220px}
+ .walker{width:70px;height:70px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🌿 TRAINER BASE</h1>
+ <p>Tu aventura Pokémon comienza aquí</p>
+ <p id="moneyDisplay">Pokédólares: ₽0</p>
+</header>
+
+<nav>
+ <button onclick="page('home')">Inicio</button>
+ <button onclick="page('dex')">Pokédex</button>
+ <button onclick="page('box')">Caja</button>
+ <button onclick="page('teams')">Equipos</button>
+ <button onclick="page('shiny')">Shiny</button>
+ <button onclick="page('lab')">Laboratorio</button>
+ <button onclick="page('explore')">Explorar</button>
+ <button onclick="page('shop')">Tienda</button>
+ <button onclick="page('center')">Centros</button>
+ <button onclick="page('profile')">Perfil</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+ <div class="panel">
+  <h2>¡Bienvenido, entrenador!</h2>
+  <p>Tu base de operaciones Pokémon.</p>
+  <div class="grid">
+   <div class="card">
+    <h3>📘 Pokédex</h3>
+    <img class="big-art" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+    <p>Investiga Pokémon.</p>
+    <button onclick="page('dex')">Abrir</button>
+   </div>
+   <div class="card">
+    <h3>📦 Caja Pokémon</h3>
+    <img class="big-art" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png">
+    <p>Organiza tu colección.</p>
+    <button onclick="page('box')">Abrir</button>
+   </div>
+   <div class="card">
+    <h3>⚔️ Laboratorio</h3>
+    <img class="big-art" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png">
+    <p>Prepara estrategias.</p>
+    <button onclick="page('lab')">Abrir</button>
+   </div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Tu aventura</h2>
+  <p id="homeInfo">¡Explora para encontrar objetos y Pokédólares!</p>
+ </div>
+</section>
+
+<section id="dex">
+ <div class="panel">
+  <h2>📘 Pokédex</h2>
+  <input id="dexSearch" placeholder="Nombre o número de Pokémon..."
+   onkeydown="if(event.key==='Enter')searchPokemon()">
+  <button onclick="searchPokemon()">Buscar</button>
+  <div id="dexResult"></div>
+ </div>
+</section>
+
+<section id="box">
+ <div class="panel">
+  <h2>📦 Caja Pokémon</h2>
+  <p>Guarda y busca tus Pokémon.</p>
+  <input id="boxSearch" placeholder="Buscar Pokémon..." oninput="renderBox()">
+  <div id="boxList" class="grid"></div>
+ </div>
+</section>
+
+<section id="teams">
+ <div class="panel">
+  <h2>⚔️ Equipos Pokémon</h2>
+  <input id="teamName" placeholder="Nombre del equipo">
+  <input id="teamPokemon" placeholder="Nombre del Pokémon">
+  <button onclick="addToTeam()">Añadir Pokémon</button>
+  <div id="teamList"></div>
+ </div>
+ <div class="panel">
+  <h2>Combates</h2>
+  <select id="battleFormat">
+   <option>Uno contra uno</option>
+   <option>Combate doble</option>
+   <option>Seis contra seis</option>
+  </select>
+  <button onclick="battle()">Simular combate</button>
+  <div id="battleResult"></div>
+ </div>
+</section>
+
+<section id="shiny">
+ <div class="panel">
+  <h2>✨ Shiny Tracker</h2>
+  <input id="shinyName" placeholder="Pokémon">
+  <input id="shinyGame" placeholder="Juego">
+  <input id="shinyCount" type="number" min="1" value="1">
+  <button onclick="addShiny()">Registrar encuentros</button>
+  <div id="shinyList" class="grid"></div>
+ </div>
+</section>
+
+<section id="lab">
+ <div class="panel">
+  <h2>🧪 Laboratorio Competitivo</h2>
+  <h3>Analizador de Pokémon</h3>
+  <input id="labPokemon" placeholder="Nombre del Pokémon">
+  <button onclick="analyzePokemon()">Analizar</button>
+  <div id="labResult"></div>
+ </div>
+ <div class="panel">
+  <h3>Calculadora de tipos</h3>
+  <select id="type1"></select>
+  <select id="type2"></select>
+  <button onclick="calculateTypes()">Calcular</button>
+  <div id="typeResult"></div>
+ </div>
+ <div class="panel">
+  <h3>Constructor de estrategias</h3>
+  <input id="strategyName" placeholder="Nombre de la estrategia">
+  <textarea id="strategyText" placeholder="Describe tu estrategia..."></textarea>
+  <button onclick="saveStrategy()">Guardar</button>
+  <div id="strategyList"></div>
+ </div>
+</section>
+
+<section id="explore">
+ <div class="panel">
+  <h2>🧭 Exploración</h2>
+  <p>Busca objetos y recompensas.</p>
+  <button onclick="explore()">Explorar zona</button>
+  <div id="exploreResult"></div>
+ </div>
+ <div class="panel">
+  <h3>🎒 Inventario</h3>
+  <div id="inventoryList"></div>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="panel">
+  <h2>🏪 Tienda Pokémon</h2>
+  <div id="shopList" class="grid"></div>
+ </div>
+</section>
+
+<section id="center">
+ <div class="panel">
+  <h2>🏥 Centro Pokémon</h2>
+  <p>Recuperación del equipo: 100 Pokédólares.</p>
+  <button onclick="healTeam()">Recuperar equipo</button>
+  <div id="centerResult"></div>
+ </div>
+</section>
+
+<section id="profile">
+ <div class="panel">
+  <h2>👤 Perfil de entrenador</h2>
+  <input id="trainerName" placeholder="Nombre de entrenador">
+  <button onclick="saveProfile()">Guardar perfil</button>
+  <p id="profileInfo"></p>
+  <div id="profileStats"></div>
+ </div>
+</section>
+</main>
+
+<img class="walker" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="">
+<img class="walker two" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="">
+<img class="walker three" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/152.png" alt="">
+
+<div id="toast"></div>
+<footer>TRAINER BASE · Tu aventura Pokémon</footer>
+
+<script>
+const API="https://pokeapi.co/api/v2/";
+const TYPES=["normal","fire","water","electric","grass","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon","dark","steel","fairy"];
+const TYPE_NAMES={
+normal:"Normal",fire:"Fuego",water:"Agua",electric:"Eléctrico",
+grass:"Planta",ice:"Hielo",fighting:"Lucha",poison:"Veneno",
+ground:"Tierra",flying:"Volador",psychic:"Psíquico",bug:"Bicho",
+rock:"Roca",ghost:"Fantasma",dragon:"Dragón",dark:"Siniestro",
+steel:"Acero",fairy:"Hada"
+};
+const CHART={
+normal:{rock:.5,ghost:0,steel:.5},
+fire:{fire:.5,water:.5,grass:2,ice:2,bug:2,rock:.5,dragon:.5,steel:2},
+water:{fire:2,water:.5,grass:.5,ground:2,rock:2,dragon:.5},
+electric:{water:2,electric:.5,grass:.5,ground:0,flying:2,dragon:.5},
+grass:{fire:.5,water:2,grass:.5,poison:.5,ground:2,flying:.5,bug:.5,rock:2,dragon:.5,steel:.5},
+ice:{fire:.5,water:.5,grass:2,ice:.5,ground:2,flying:2,dragon:2,steel:.5},
+fighting:{normal:2,ice:2,poison:.5,flying:.5,psychic:.5,bug:.5,rock:2,ghost:0,dark:2,steel:2,fairy:.5},
+poison:{grass:2,poison:.5,ground:.5,rock:.5,ghost:.5,steel:0,fairy:2},
+ground:{fire:2,electric:2,grass:.5,poison:2,flying:0,bug:.5,rock:2,steel:2},
+flying:{electric:.5,grass:2,fighting:2,bug:2,rock:.5,steel:.5},
+psychic:{fighting:2,poison:2,psychic:.5,dark:0,steel:.5},
+bug:{fire:.5,grass:2,fighting:.5,poison:.5,flying:.5,psychic:2,ghost:.5,dark:2,steel:.5,fairy:.5},
+rock:{fire:2,ice:2,fighting:.5,ground:.5,flying:2,bug:2,steel:.5},
+ghost:{normal:0,psychic:2,ghost:2,dark:.5},
+dragon:{dragon:2,steel:.5,fairy:0},
+dark:{fighting:.5,psychic:2,ghost:2,dark:.5,fairy:.5},
+steel:{fire:.5,water:.5,electric:.5,ice:2,rock:2,fairy:2,steel:.5},
+fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}
+};
+
+function load(k,f){try{return JSON.parse(localStorage.getItem("tb_"+k))??f}catch{return f}}
+function save(k,v){localStorage.setItem("tb_"+k,JSON.stringify(v))}
+let box=load("box",[]);
+let teams=load("teams",[]);
+let shiny=load("shiny",[]);
+let money=load("money",0);
+let inventory=load("inventory",{});
+let strategies=load("strategies",[]);
+let profile=load("profile",{name:"",explorations:0});
+
+function toast(msg){
+ let el=document.getElementById("toast");
+ el.textContent=msg;el.style.display="block";
+ setTimeout(()=>el.style.display="none",2200);
+}
+function page(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="box")renderBox();
+ if(id==="teams")renderTeams();
+ if(id==="shiny")renderShiny();
+ if(id==="shop")renderShop();
+ if(id==="explore")renderInventory();
+ if(id==="profile")renderProfile();
+ if(id==="lab")renderStrategies();
+}
+function updateMoney(){
+ document.getElementById("moneyDisplay").textContent="Pokédólares: ₽"+money;
+ save("money",money);
+}
+function pretty(s){return s.charAt(0).toUpperCase()+s.slice(1).replaceAll("-"," ")}
+async function getPokemon(name){
+ let r=await fetch(API+"pokemon/"+encodeURIComponent(name.toLowerCase().trim()));
+ if(!r.ok)throw Error("No encontramos ese Pokémon.");
+ return r.json();
+}
+function artwork(p){
+ return p.sprites.other?.["official-artwork"]?.front_default||p.sprites.front_default||"";
+}
+function pills(p){
+ return p.types.map(t=>`<span class="pill">${TYPE_NAMES[t.type.name]||t.type.name}</span>`).join("");
+}
+async function searchPokemon(){
+ let name=document.getElementById("dexSearch").value.trim();
+ if(!name)return toast("Escribe un Pokémon.");
+ let out=document.getElementById("dexResult");
+ out.innerHTML="Buscando Pokémon...";
+ try{
+  let p=await getPokemon(name);
+  out.innerHTML=`
+  <div class="card">
+   <h2>${pretty(p.name)} · Nº ${p.id}</h2>
+   <img class="big-art" src="${artwork(p)}">
+   <p>${pills(p)}</p>
+   <p>Altura: ${p.height/10} m · Peso: ${p.weight/10} kg</p>
+   <h3>Estadísticas</h3>
+   ${p.stats.map(s=>`<div class="stat">${pretty(s.stat.name)}: ${s.base_stat}</div>`).join("")}
+   <h3>Habilidades</h3>
+   <p>${p.abilities.map(a=>pretty(a.ability.name)).join(", ")}</p>
+   <h3>Movimientos</h3>
+   <p>${p.moves.slice(0,25).map(m=>pretty(m.move.name)).join(", ")}</p>
+   <button onclick="addPokemonToBox('${p.name}',${p.id})">Guardar en Caja</button>
+   <button class="secondary" onclick="showSpecies('${p.species.url}')">Más información</button>
+   ${p.cries?.latest?`<p><button class="secondary" onclick="playCry('${p.cries.latest}')">🔊 Escuchar grito</button></p>`:""}
+  </div>`;
+ }catch(e){out.innerHTML="<p>"+e.message+"</p>"}
+}
+function playCry(url){new Audio(url).play().catch(()=>toast("No se pudo reproducir."))}
+async function showSpecies(url){
+ try{
+  let s=await fetch(url).then(r=>r.json());
+  let entry=s.flavor_text_entries.find(x=>x.language.name==="es");
+  document.getElementById("dexResult").innerHTML+=`
+  <div class="panel"><h3>Información de especie</h3>
+  <p>${entry?entry.flavor_text.replaceAll("\f"," "):"Descripción no disponible."}</p>
+  <p>Grupos huevo: ${s.egg_groups.map(x=>pretty(x.name)).join(", ")||"Desconocidos"}</p>
+  <p>Generación: ${pretty(s.generation.name)}</p></div>`;
+ }catch{toast("No se pudo cargar la información.")}
+}
+function addPokemonToBox(name,id){
+ if(box.some(p=>p.id===id))return toast("Ya está en tu caja.");
+ box.push({name,id});save("box",box);renderBox();toast("¡Pokémon guardado!");
+}
+function renderBox(){
+ let q=(document.getElementById("boxSearch")?.value||"").toLowerCase();
+ let filtered=box.filter(p=>p.name.includes(q)||String(p.id).includes(q));
+ document.getElementById("boxList").innerHTML=filtered.length?
+ filtered.map(p=>`
+ <div class="card pokemon-card">
+ <h3>${pretty(p.name)} · #${p.id}</h3>
+ <img class="box-art" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png'">
+ <button class="danger" onclick="removeBox(${p.id})">Liberar</button>
+ </div>`).join(""):"<p>No hay Pokémon en la caja.</p>";
+}
+function removeBox(id){box=box.filter(p=>p.id!==id);save("box",box);renderBox()}
+async function addToTeam(){
+ let name=document.getElementById("teamName").value.trim()||"Mi equipo";
+ let pokemon=document.getElementById("teamPokemon").value.trim().toLowerCase();
+ if(!pokemon)return toast("Escribe un Pokémon.");
+ let team=teams.find(t=>t.name===name);
+ if(!team){team={name,pokemon:[],defeated:false};teams.push(team)}
+ if(team.pokemon.length>=6)return toast("Máximo seis Pokémon.");
+ if(team.pokemon.some(p=>p.name===pokemon))return toast("Ya está en el equipo.");
+ try{
+  let p=await getPokemon(pokemon);
+  team.pokemon.push({name:p.name,id:p.id});
+  save("teams",teams);renderTeams();
+  document.getElementById("teamPokemon").value="";
+  toast("Pokémon añadido.");
+ }catch(e){toast(e.message)}
+}
+function renderTeams(){
+ document.getElementById("teamList").innerHTML=teams.length?teams.map((t,i)=>`
+ <div class="panel"><h3>${t.name}</h3>
+ <div class="grid">${t.pokemon.map(p=>`
+ <div class="card"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png">
+ <p>${pretty(p.name)}</p></div>`).join("")}</div>
+ <p>${t.pokemon.length}/6 Pokémon ${t.defeated?"· Necesita recuperación":""}</p>
+ <button class="danger" onclick="deleteTeam(${i})">Eliminar equipo</button></div>`).join(""):"<p>No tienes equipos.</p>";
+}
+function deleteTeam(i){teams.splice(i,1);save("teams",teams);renderTeams()}
+function battle(){
+ if(!teams.length||!teams[0].pokemon.length)return toast("Primero crea un equipo.");
+ let t=teams[0];
+ if(t.defeated)return toast("Tu equipo necesita ir al Centro Pokémon.");
+ if(Math.random()>.45){
+  money+=50;updateMoney();
+  document.getElementById("battleResult").innerHTML="<h3>¡Victoria!</h3><p>Ganaste 50 Pokédólares.</p>";
+ }else{
+  t.defeated=true;save("teams",teams);
+  document.getElementById("battleResult").innerHTML="<h3>Derrota</h3><p>Visita el Centro Pokémon para recuperarte.</p>";
+ }
+ renderTeams();
+}
+function addShiny(){
+ let name=document.getElementById("shinyName").value.trim().toLowerCase();
+ let game=document.getElementById("shinyGame").value.trim();
+ let count=Math.max(1,Number(document.getElementById("shinyCount").value)||1);
+ if(!name||!game)return toast("Completa Pokémon y juego.");
+ let item=shiny.find(x=>x.name===name&&x.game===game);
+ if(item)item.count+=count;else shiny.push({name,game,count});
+ save("shiny",shiny);renderShiny();toast("Encuentros guardados.");
+}
+function renderShiny(){
+ document.getElementById("shinyList").innerHTML=shiny.length?shiny.map((s,i)=>`
+ <div class="card"><h3>✨ ${pretty(s.name)}</h3>
+ <p>${s.game}</p><h2>${s.count} encuentros</h2>
+ <button onclick="shiny[${i}].count++;save('shiny',shiny);renderShiny()">+1</button>
+ <button class="danger" onclick="shiny.splice(${i},1);save('shiny',shiny);renderShiny()">Eliminar</button></div>`).join(""):"<p>Sin registros shiny todavía.</p>";
+}
+async function analyzePokemon(){
+ let name=document.getElementById("labPokemon").value.trim();
+ let out=document.getElementById("labResult");
+ if(!name)return toast("Escribe un Pokémon.");
+ out.innerHTML="Analizando...";
+ try{
+  let p=await getPokemon(name);
+  let total=p.stats.reduce((a,s)=>a+s.base_stat,0);
+  out.innerHTML=`<div class="card"><h3>${pretty(p.name)}</h3>
+  <img class="big-art" src="${artwork(p)}"><p>${pills(p)}</p>
+  <h2>Total de estadísticas: ${total}</h2>
+  ${p.stats.map(s=>`<div class="stat">${pretty(s.stat.name)}: ${s.base_stat}</div>`).join("")}
+  </div>`;
+ }catch(e){out.innerHTML=e.message}
+}
+function initTypes(){
+ ["type1","type2"].forEach(id=>{
+  document.getElementById(id).innerHTML=TYPES.map(t=>`<option value="${t}">${TYPE_NAMES[t]}</option>`).join("");
+ });
+}
+function calculateTypes(){
+ let a=document.getElementById("type1").value;
+ let b=document.getElementById("type2").value;
+ let weak=[],resist=[],immune=[];
+ TYPES.forEach(t=>{
+  let m=(CHART[t]?.[a]??1)*(CHART[t]?.[b]??1);
+  if(m>1)weak.push(TYPE_NAMES[t]+" ×"+m);
+  else if(m===0)immune.push(TYPE_NAMES[t]);
+  else if(m<1)resist.push(TYPE_NAMES[t]+" ×"+m);
+ });
+ document.getElementById("typeResult").innerHTML=`
+ <h3>Defensa ${TYPE_NAMES[a]} / ${TYPE_NAMES[b]}</h3>
+ <p><b>Debilidades:</b> ${weak.join(", ")||"Ninguna"}</p>
+ <p><b>Resistencias:</b> ${resist.join(", ")||"Ninguna"}</p>
+ <p><b>Inmunidades:</b> ${immune.join(", ")||"Ninguna"}</p>`;
+}
+function saveStrategy(){
+ let name=document.getElementById("strategyName").value.trim();
+ let desc=document.getElementById("strategyText").value.trim();
+ if(!name||!desc)return toast("Completa los campos.");
+ strategies.push({name,desc});save("strategies",strategies);
+ renderStrategies();toast("Estrategia guardada.");
+}
+function renderStrategies(){
+ document.getElementById("strategyList").innerHTML=strategies.map((s,i)=>`
+ <div class="card"><h3>${s.name}</h3><p>${s.desc}</p>
+ <button class="danger" onclick="strategies.splice(${i},1);sav
